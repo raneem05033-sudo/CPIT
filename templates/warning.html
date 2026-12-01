@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <div class="icon warn">!</div>
+  <h2>That was a scam.</h2>
+  <p class="sub">Don't worry, this was only a simulation. Here's what to look out for:</p>
+
+  <ul class="signs">
+    {% for sign in ad.signs %}<li>{{ sign }}</li>{% endfor %}
+  </ul>
+
+  <a href="{{ url_for('results') }}" class="btn">See the results</a>
+</section>
+{% endblock %}
