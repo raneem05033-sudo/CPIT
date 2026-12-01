@@ -1,0 +1,32 @@
+{% block content %}
+<section class="page">
+  {% if request.args.get('safe') %}
+    <div class="icon ok">&#10003;</div>
+    <h2>Well spotted.</h2>
+    <p class="sub">You ignored the ad. That was the right call.</p>
+  {% else %}
+    <h2>Results</h2>
+    <p class="sub">{{ total }} participant{{ '' if total == 1 else 's' }} so far.</p>
+  {% endif %}
+
+  <div class="stats">
+    <div class="stat"><span class="num red">{{ click_rate }}%</span><span>Clicked ({{ clicked }})</span></div>
+    <div class="stat"><span class="num green">{{ safe_rate }}%</span><span>Ignored ({{ skipped }})</span></div>
+  </div>
+
+  <div class="bar"><div class="fill" style="width: {{ click_rate }}%"></div></div>
+
+  <div class="tips">
+    <h3>Stay safe</h3>
+    <ul>
+      <li>Check the sender before trusting a message.</li>
+      <li>Urgency is a pressure tactic. Slow down.</li>
+      <li>Never enter card details from an ad link.</li>
+      <li>If it's too good to be true, it is.</li>
+    </ul>
+  </div>
+
+  <a href="{{ url_for('simulation') }}" class="btn">Try again</a>
+  <a href="{{ url_for('reset') }}" class="link">Reset results</a>
+</section>
+{% endblock %}
